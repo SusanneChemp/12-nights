@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Nächte zurück zu dir</title>
+<meta name="description" content="Zwölf Nächte, zwölf Intentionen. Jeden Abend ein kleines Ritual, um mit Freiheit, Neugier und Ruhe auf 2027 zu schauen.">
+<meta name="theme-color" content="#071a33">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="alternate" hreflang="de" href="/de/">
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:Figtree;src:url(/fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--sea:#071a33;--ink:#13202f;--soft:#526072;--line:#d5dbe2;--teal:#3dcec4;--deepteal:#08736d;--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}
+h1,h2,.quote{font-family:var(--serif);font-weight:400;text-wrap:balance}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid currentColor;border-radius:2px;background:none;color:inherit;font-weight:600;text-decoration:none}
+.btn:hover{background:rgba(127,150,170,.18)}
+.btn.main{background:var(--teal);border-color:var(--teal);color:var(--sea)}
+.btn.main:hover{background:#63dcd3}
+.btn:disabled{opacity:.35;cursor:default;background:none}
+
+.hero{position:relative;min-height:min(88vh,860px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--sea);padding:22px var(--gut) clamp(32px,5vw,64px);isolation:isolate}
+.hero>img{position:absolute;inset:0;z-index:-2;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 35%,rgba(4,14,30,.72))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;font-weight:600}
+.tools{display:flex;align-items:center;gap:20px}.tools>a{padding:12px 0}
+.hero h1{font-size:clamp(3.2rem,9vw,7.6rem);line-height:.98;letter-spacing:-.025em;max-width:9.5em}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px;margin-top:26px}
+.foot p{max-width:35em;font-size:1.12rem}
+
+.nights{padding:clamp(44px,6vw,84px) 0 clamp(40px,5vw,72px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;padding:0 var(--gut);margin-bottom:28px}
+.head h2,.compass h2{font-size:clamp(2.1rem,4vw,3.25rem);line-height:1.08;letter-spacing:-.015em}
+.head p{color:var(--soft);margin-top:8px}
+.strip{display:flex;gap:4px;padding:4px var(--gut) 14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--gut)}
+.strip button{position:relative;flex:1 0 74px;height:clamp(230px,27vw,380px);padding:0;border:0;background:var(--sea);color:#fff;overflow:hidden;scroll-snap-align:start;transition:flex-grow .45s ease}
+.strip img{position:absolute;inset:0;opacity:.72;transition:opacity .3s}
+.strip button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(4,14,30,.85))}
+.strip button:hover img,.strip [aria-current=true] img{opacity:1}
+.strip [aria-current=true]{flex-grow:6;box-shadow:inset 0 -5px var(--teal)}
+.strip [aria-current=true]::before{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--teal);z-index:2}
+.strip span{position:absolute;left:12px;bottom:16px;z-index:1;text-align:left;line-height:1.25;font-size:.875rem;white-space:nowrap}
+.strip b{display:block;font:400 1.8rem/1.1 var(--serif)}
+.strip :focus-visible{outline-offset:-4px}
+
+.ritual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--sea);color:#fff;scroll-margin-top:0}
+.pic{position:relative;min-height:620px}
+.pic img{position:absolute;inset:0}
+.now{padding:clamp(36px,5vw,84px) var(--gut) clamp(36px,5vw,72px) clamp(28px,5vw,84px);display:flex;flex-direction:column;justify-content:center}
+.now .when{color:var(--teal);font-weight:600}
+.now h2{font-size:clamp(2.5rem,4.8vw,4.4rem);line-height:1.03;letter-spacing:-.02em;margin:10px 0 28px}
+.quote{font-size:clamp(1.45rem,2.1vw,1.95rem);line-height:1.36;max-width:23em}
+.now .label{color:#b9c8d9;margin-bottom:8px}
+.now .btn{align-self:flex-start;margin-top:28px}
+
+.steps{padding:clamp(44px,6vw,88px) var(--gut) 0}
+.steps ol{list-style:none;display:grid;grid-template-columns:1.35fr 1fr 1.2fr;gap:clamp(28px,4vw,64px)}
+.steps li{border-top:2px solid var(--ink);padding-top:18px}
+.steps h3{font-size:1rem;font-weight:700;color:var(--deepteal);margin-bottom:10px}
+.steps .q{font-family:var(--serif);font-size:1.6rem;line-height:1.3}
+.gentle{color:var(--soft);margin-top:36px;max-width:44em}
+.turn{display:flex;justify-content:space-between;gap:12px;padding:34px var(--gut) clamp(52px,7vw,96px)}
+
+.compass{background:#e3f3f3;padding:clamp(52px,7vw,104px) var(--gut)}
+.compass .head{padding:0;margin-bottom:36px}
+.compass .head p{max-width:38em;color:#40515f}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,80px)}
+.list button{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;align-items:baseline;text-align:left;border:0;border-top:1px solid #a9c6c8;background:none;color:inherit;padding:18px 0 22px}
+.list button:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.list b{font:400 1.45rem/1.2 var(--serif)}
+
+.end{background:var(--sea);color:#d6e0eb;padding:clamp(48px,6vw,84px) var(--gut) 40px}
+.cols{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:clamp(28px,5vw,72px)}
+.end h3{color:#fff;font-size:1rem;margin-bottom:8px}
+.end details{margin-top:44px;padding-top:18px;border-top:1px solid #2b4059;font-size:.9rem}
+.end summary{cursor:pointer;min-height:32px}
+.end details p{margin-top:8px;max-width:80em}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border:1px solid var(--teal);padding:12px 22px;border-radius:2px;width:max-content;max-width:90vw;text-align:center;visibility:hidden;z-index:9}
+#toast.show{visibility:visible}
+[hidden]{display:none!important}
+
+@media(max-width:900px){
+.steps ol{grid-template-columns:1fr}
+.cols{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+.hero{min-height:min(88vh,720px)}
+.ritual{grid-template-columns:1fr}
+.pic{min-height:0;height:min(105vw,60vh)}
+.now{padding:36px var(--gut) 44px}
+.strip button{flex:0 0 118px;height:220px}
+.strip [aria-current=true]{flex:0 0 168px}
+.list{grid-template-columns:1fr}
+.list button{grid-template-columns:1fr;gap:4px}
+.turn .btn{padding:0 16px}
+.top{gap:10px;font-size:.875rem}
+.top>span{white-space:nowrap}
+.tools{gap:12px}
+.tools .btn{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{@page{margin:14mm}.hero,.nights,.ritual,.steps,.turn,.end,.compass .btn,#toast{display:none!important}.compass{background:none;padding:0}.list button{break-inside:avoid;padding:10px 0 12px}body{font-size:12px}.list b{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<img src="/photos/hero-3840.webp" srcset="/photos/hero-1600.webp 1600w, /photos/hero-3840.webp 3840w" sizes="100vw" alt="Vollmond und sein Spiegelbild auf ruhigem, tiefblauem Meer" fetchpriority="high">
+<div class="top"><span>25. Dezember bis 5. Januar</span><span class="tools"><a href="/en/" lang="en" hreflang="en">English</a><button class="btn" id="share">Teilen</button></span></div>
+<div><h1>12 Nächte zurück zu dir</h1>
+<div class="foot"><p>Eine Nacht für jeden Monat 2027. Zwölf kleine Rituale, mit denen du herausfindest, wie du das neue Jahr leben möchtest, in deinem Tempo und mit deiner eigenen Stimme.</p><a class="btn main" id="start" href="#ritual">Erste Nacht öffnen</a></div></div>
+</header>
+<main>
+<section class="nights" aria-labelledby="pick">
+<div class="head"><div><h2 id="pick">Wähl deine Nacht</h2><p id="status"></p></div></div>
+<div class="strip" id="strip"></div>
+</section>
+<section id="ritual" aria-live="polite">
+<div class="ritual">
+<div class="pic"><img id="photo" alt=""></div>
+<div class="now"><p class="when" id="when"></p><h2 id="theme"></h2><p class="label" id="label"></p><p class="quote" id="intention"></p><button class="btn" id="copy">Intention kopieren</button></div>
+</div>
+<div class="steps"><ol>
+<li><h3>Dein Ritual für heute Abend, 5 bis 10 Minuten</h3><p id="gesture"></p></li>
+<li><h3>Eine Frage, die dich begleitet</h3><p class="q" id="question"></p></li>
+<li><h3>Ein Samenkorn für den Monat</h3><p id="action"></p></li>
+</ol><p class="gentle" id="gentle"></p></div>
+</section>
+<div class="turn"><button class="btn" id="prev">Vorherige Nacht</button><button class="btn" id="next">Nächste Nacht</button></div>
+<section class="compass" aria-labelledby="ct">
+<div class="head"><div><h2 id="ct">Mein Kompass für 2027</h2><p>Behalte die zwölf Intentionen als Erinnerung. Sie sind keine Vorhersagen, sondern Möglichkeiten, die du wählen, ändern oder loslassen kannst.</p></div><button class="btn" id="print">Kompass drucken</button></div>
+<div class="list" id="list"></div>
+</section>
+</main>
+<footer class="end">
+<div class="cols">
+<div><h3>Über die zwölf Nächte</h3><p>Inspiriert von den Rauhnächten, einer Tradition von zwölf Nächten, die symbolisch für die Monate des Jahres stehen. Du kannst an jedem Tag einsteigen. Du musst nichts aufschreiben, nichts teilen und nicht alles machen. Diese Seite fragt keine persönlichen Daten ab und speichert deine Antworten nicht.</p></div>
+<div><h3>Wenn du Unterstützung brauchst</h3><p>Bei Gewalt gegen Frauen findest du in Spanien Hilfe beim <a href="https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/" target="_blank" rel="noopener noreferrer">Hilfetelefon 016</a> und in Deutschland beim <a href="https://www.hilfetelefon.de" target="_blank" rel="noopener noreferrer">Hilfetelefon 116 016</a>. Im Notfall wähle 112.</p></div>
+<div><h3>Gestaltet von Susanne Drews</h3><p>KI-Trainerin<br><a href="https://susannedrews.com" target="_blank" rel="noopener noreferrer">susannedrews.com</a></p></div>
+</div>
+<details><summary>Bildnachweise</summary><p id="credits"></p></details>
+</footer>
+<div id="toast" role="status"></div>
+<script>
+{
+// date = the night itself; pos = which part of the photo stays visible when it is cropped
+const nights=[
+{key:"january",month:"Januar",date:"2026-12-25",pos:"50% 60%",alt:"Ein gesprenkelter Becher Kräutertee in einer weichen Decke",by:"kate_gliz",theme:"Mein eigenes Tempo wählen",intention:"Ich muss diesen Monat nicht im Eiltempo beginnen. Ich darf wählen, was meine Energie verdient.",gesture:"Schenk dir ein Glas Wasser ein oder koch dir einen Tee. Schau dich vor dem ersten Schluck um und such dir drei Dinge aus, die diesen Moment angenehm machen: ein Licht, ein Geräusch, etwas, das sich gut anfühlt. Bleib einen Augenblick dabei.",question:"Wenn im Januar nur Platz für eine einzige Priorität wäre: Welche würde ich wählen, ich und nicht die anderen?",action:"Such dir einmal pro Woche zehn Minuten aus, die du für dich reservieren möchtest. Daraus muss keine Pflicht werden.",gentle:"Du kannst dein Getränk auch einfach genießen, ganz ohne Fragen."},
+{key:"february",month:"Februar",date:"2026-12-26",pos:"50% 60%",alt:"Ein Holzstuhl und ein kleiner Tisch im Sonnenlicht am Fenster",by:"tanyabarrow",theme:"Gut mit meiner Zeit umgehen",intention:"Meine Zeit ist wertvoll, auch wenn ich heute nichts leiste.",gesture:"Nimm eine Tasse, einen Stein oder irgendeinen Gegenstand, den du magst. Halte ihn einen Moment und überleg dir drei Kleinigkeiten, von denen du gern mehr hättest: Stille, Musik, Sonne, Ruhe, Gespräche… Wähl eine davon aus.",question:"Was würde ich mir gern gönnen, ohne mich dafür rechtfertigen zu müssen?",action:"Halte dir eine kleine Lücke für das frei, was du gewählt hast. Wenn du die Zeit nicht selbst bestimmen kannst, nutz eine Gelegenheit, sobald sich eine ergibt.",gentle:"Ausruhen zählt auch. Du musst es dir nicht verdienen."},
+{key:"march",month:"März",date:"2026-12-27",pos:"68% 50%",alt:"Eine Frau geht im goldenen Abendlicht am Ufer entlang",by:"lapyrin",theme:"In meinem Körper zu Hause sein",intention:"Ich kann auf meinen Körper hören, ohne zu verlangen, dass er anders ist.",gesture:"Mach ein Lied an, das du magst. Wenn dir danach ist, beweg Hände, Schultern oder Füße im Rhythmus. Wenn du lieber sitzen bleibst, hör nur auf ein einziges Instrument oder folge der Melodie mit den Fingern.",question:"Welche Bewegung, welcher Klang oder welches Gefühl tut mir wirklich gut?",action:"Such dir eine sanfte Bewegung oder eine kleine Pause für die Sinne aus, die du im März einbauen kannst, wann immer es sich gut anfühlt.",gentle:"Es gibt keine richtige Art zu fühlen oder sich zu bewegen. Wähl, was für dich angenehm ist."},
+{key:"april",month:"April",date:"2026-12-28",pos:"62% 50%",alt:"Eine Hand taucht einen Pinsel in einen Aquarellkasten",by:"wiozak",theme:"Meiner Kreativität Raum geben",intention:"Ich erlaube mir, etwas Neues auszuprobieren, ohne dass es perfekt sein muss.",gesture:"Such dir drei Farben in deiner Umgebung. Kombiniere sie in Gedanken zu einem Kleid, einem Zimmer, einem Buchcover oder einem Blumenstrauß. Wenn du Papier zur Hand hast und magst, zeichne die Kombination, ganz egal, wie es wird.",question:"Was würde ich gern erschaffen, einfach aus Freude daran?",action:"Probier im April fünfzehn Minuten lang eine kreative Idee aus, mit dem, was du schon da hast. Du musst nichts kaufen und niemandem das Ergebnis zeigen.",gentle:"Sich etwas vorzustellen ist auch schon kreativ."},
+{key:"may",month:"Mai",date:"2026-12-29",pos:"50% 50%",alt:"Hände formen eine Tonschale auf der Töpferscheibe",by:"earl_plannerzone",theme:"Erkennen, was ich kann",intention:"Was ich kann, hat Wert, auch wenn es mir alltäglich vorkommt.",gesture:"Schau dir zu Hause etwas an, das du geordnet, vorbereitet, ausgesucht oder repariert hast. Welche deiner Fähigkeiten steckt dahinter: Geduld, Geschmack, Organisation, Kommunikation, Einfallsreichtum, Ausdauer…? Benenne eine oder mehrere, nur für dich.",question:"Was fällt mir ziemlich leicht und könnte für jemand anderen nützlich sein?",action:"Setz diese Fähigkeit im Mai einmal anders ein, wenn du magst: in einem kleinen Projekt, beim Lernen oder in einem Gespräch.",gentle:"Du musst nicht aus jedem Talent Arbeit machen. Es darf auch einfach etwas sein, das dir Freude macht."},
+{key:"june",month:"Juni",date:"2026-12-30",pos:"72% 50%",alt:"Eine Frau sitzt auf der Fensterbank und schaut hinaus",by:"kellysikkema",theme:"Auf meine eigene Stimme hören",intention:"Meine Vorlieben zählen. Ich kann entscheiden, was heute in meiner Hand liegt.",gesture:"Wähl zwischen zwei einfachen Dingen: dem einen oder dem anderen Lied, der einen oder der anderen Tasse, dem Platz am Fenster oder einem anderen. Geh nur danach, was dir lieber ist, und such nicht nach der richtigen Antwort.",question:"Bei welcher kleinen Alltagsentscheidung möchte ich mehr auf mich hören?",action:"Such dir eine einfache, sichere Entscheidung aus, die du im Juni für dich treffen möchtest. Sie darf so klein sein wie die Frage, was du hörst oder liest.",gentle:"Du musst niemanden zur Rede stellen und keine Entscheidung erklären. Dein Wohlergehen und deine Sicherheit gehen vor."},
+{key:"july",month:"Juli",date:"2026-12-31",pos:"62% 50%",alt:"Tische im Schatten eines Baumes am leuchtend blauen Meer",by:"kintecus",theme:"Feiern, was da ist",intention:"Ich kann das Kleine schätzen, ohne das Schwere zu leugnen.",gesture:"Such dir ein Bild, ein Lied oder eine schöne Alltagserinnerung: ein Lachen, ein gutes Essen, einen Spaziergang, ein Gespräch. Schenk diesem Detail einen Moment. Wenn dir nichts einfällt, nimm etwas Schönes, das du gerade vor dir hast.",question:"Welche kleine Freude möchte ich im Juli wiederholen?",action:"Überleg dir etwas Machbares, auf das du dich freuen würdest. Es darf kostenlos sein: den Sonnenuntergang anschauen, draußen lesen oder Musik hören.",gentle:"Du musst heute Abend nicht fröhlich sein. Es reicht, etwas anzuschauen, das dir gefällt."},
+{key:"august",month:"August",date:"2027-01-01",pos:"52% 50%",alt:"Eine Frau mit langem Zopf vor einer blauen Tür in einem weißen Dorf",by:"g5fighter",theme:"Eine Möglichkeit öffnen",intention:"Ich brauche keinen perfekten Plan, um nach vorn zu schauen.",gesture:"Stell dir eine offene Tür zu einem neuen Ort vor. Dahinter warten kein ideales Leben und keine großen Versprechen, nur eine Erfahrung, die du gern machen würdest. Vielleicht etwas lernen, reden, gestalten oder einen Ort erkunden.",question:"Was würde ich dieses Jahr gern erleben, wenn ich ganz einfach anfangen könnte?",action:"Such dir für August einen kleinen, realistischen ersten Schritt aus: etwas nachlesen, ein kostenloses Angebot ausprobieren oder dir Zeit für eine Idee nehmen.",gentle:"Du musst dir nichts bildlich vorstellen. Ein einziges Wort, das für Neugier steht, genügt."},
+{key:"september",month:"September",date:"2027-01-02",pos:"55% 60%",alt:"Hände schreiben in ein offenes Notizbuch, daneben Kaffee und ein Croissant",by:"cathrynlavery",theme:"Meine Selbstständigkeit stärken",intention:"Ich kann etwas Neues lernen, das mir mehr Möglichkeiten gibt.",gesture:"Denk an eine praktische Fähigkeit, die dir mehr Freiheit geben würde: dein Handy besser nutzen, ein einfaches Budget führen, ein Wort in einer anderen Sprache lernen oder ein digitales Werkzeug üben. Wähl nur eine, die dich interessiert.",question:"Welches Wissen würde mir mehr Möglichkeiten im Leben geben?",action:"Such dir im September ein kostenloses Angebot, eine Bibliothek, einen Kurs oder einen Menschen deines Vertrauens, der dir weiterhelfen kann. Du musst dafür kein Geld ausgeben.",gentle:"Selbstständig sein heißt nicht, alles allein zu machen oder deine Situation auf einen Schlag zu ändern."},
+{key:"october",month:"Oktober",date:"2027-01-03",pos:"60% 50%",alt:"Zwei Hände drücken die Erde um einen kleinen Setzling fest",by:"greenforce_staffing",theme:"Eine eigene Idee säen",intention:"Meine Ideen verdienen es, erkundet zu werden, ohne dass ich aufs Spiel setze, was ich brauche.",gesture:"Stell dir eine kleine Hilfe, ein Produkt, eine Aktivität oder eine Dienstleistung vor, die du gern anbieten würdest: etwas, das du zubereiten, beibringen, organisieren oder gestalten kannst. Denk an einen Menschen, dem das helfen könnte, und daran, wie du es in einem Satz erklären würdest.",question:"Welchen konkreten Bedarf könnte ich mit etwas erfüllen, das ich gern tue?",action:"Frag im Oktober, wenn du magst, jemanden deines Vertrauens nach einer Meinung zu deiner Idee, oder probier eine Miniversion aus, ohne Geld zu investieren. Erkunden verpflichtet dich nicht zum Gründen.",gentle:"Dein Wert hängt nicht davon ab, ob du ein Geschäft hast, Geld verdienst oder diese Idee umsetzt."},
+{key:"november",month:"November",date:"2027-01-04",pos:"65% 50%",alt:"Drei Frauen lachen zusammen im warmen Abendlicht",by:"priscilladupreez",theme:"Gemeinschaft knüpfen",intention:"Ich kann Verbindungen suchen, in denen es Respekt, Zuhören und Freiheit gibt.",gesture:"Denk an einen Menschen, eine Gruppe oder einen Ort, mit dem du gern etwas Schönes oder Nützliches teilen würdest. Das kann eine Freundschaft sein, ein Angebot in deiner Nähe, ein Verein oder eine Lerngemeinschaft.",question:"In welcher Gesellschaft kann ich ganz ich selbst sein?",action:"Wenn es sich gut und sicher anfühlt, geh im November einen kleinen Schritt auf andere zu: Frag nach einem Angebot, schreib einen Gruß oder nimm dir Zeit, jemandem zuzuhören. Du kannst dich auch nur informieren, ohne Kontakt aufzunehmen.",gentle:"Für dieses Ritual musst du niemanden kontaktieren und nichts Persönliches erzählen."},
+{key:"december",month:"Dezember",date:"2027-01-05",pos:"52% 50%",alt:"Sonnenaufgang über dem Meer mit Palmen in Nerja",by:"xavierqu",theme:"Eine Richtung wählen",intention:"Mein Jahr gehört mir, und ich kann mich immer wieder neu entscheiden.",gesture:"Lies die zwölf Intentionen in deinem Kompass. Wähl eine, die dir heute besonders nah ist, und mach daraus ein Wort: Ruhe, Freiheit, Neugier, Kreativität, Selbstständigkeit oder ein anderes, das deins ist.",question:"Wenn dieses Wort Ende 2027 einen kleinen Platz in meinem Leben hätte: Woran würde ich es gern merken?",action:"Such dir eine einfache Handlung aus, die dieses Wort durchs Jahr begleitet. Wenn du magst, bewahr das Wort an einem privaten Ort auf. Du kannst es ändern, so oft du willst.",gentle:"Du musst keine zwölf Intentionen erfüllen. Eine einzige kann dich begleiten, und auch die darfst du wieder loslassen."}
+];
+const $=i=>document.getElementById(i),EMBED=window.EMBED||null;
+nights.forEach(n=>{n.slug=n.month.toLowerCase().replace("ä","ae");n.day=new Date(n.date+"T12:00:00Z").toLocaleDateString("de-DE",{day:"numeric",month:"long",timeZone:"UTC"})});
+const photo=(k,w)=>EMBED?EMBED[k]:`/photos/${k}-${w}.webp`;
+const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const now=`${p.year}-${p.month}-${p.day}`,tonight=nights.findIndex(n=>n.date===now),before=now<nights[0].date;
+const fromHash=()=>nights.findIndex(n=>"#"+n.slug===location.hash);
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current=0;
+
+$("strip").innerHTML=nights.map(n=>`<button type="button" aria-label="${n.day}, die Nacht für ${n.month}"><img src="${photo(n.key,1200)}" alt="" style="object-position:${n.pos}"><span>${n.day.replace("Dezember","Dez").replace("Januar","Jan")}<b>${n.month==="September"?"Sept":n.month.length>4?n.month.slice(0,3):n.month}</b></span></button>`).join("");
+$("list").innerHTML=nights.map(n=>`<button type="button"><b>${n.month}</b><span>${n.intention}</span></button>`).join("");
+$("credits").innerHTML="Fotos von Unsplash: "+[["Titelbild","pramodtiwari"],...nights.map(n=>[n.month,n.by])].map(([a,b])=>`${a}, <a href="https://unsplash.com/@${b}" target="_blank" rel="noopener noreferrer">@${b}</a>`).join("; ")+".";
+
+function show(i,go){
+ if(i<0||i>11)return;
+ current=i;const n=nights[i];
+ [...$("strip").children].forEach((b,j)=>b.setAttribute("aria-current",j===i));
+ $("when").textContent="Nacht vom "+n.day;
+ $("label").textContent="Meine Intention für "+n.month+" 2027";
+ for(const k of ["theme","intention","gesture","question","action","gentle"])$(k).textContent=n[k];
+ const im=$("photo");im.alt=n.alt;im.style.objectPosition=n.pos;
+ if(!EMBED){im.sizes="(max-width:760px) 100vw, 50vw";im.srcset=`${photo(n.key,1200)} 1200w, ${photo(n.key,2800)} 2800w`}
+ im.src=photo(n.key,1200);
+ $("prev").disabled=i===0;$("next").disabled=i===11;
+ const s=$("strip"),b=s.children[i];s.scrollTo({left:b.offsetLeft-s.offsetLeft-20,behavior:calm?"auto":"smooth"});
+ if(go){try{history.replaceState(null,"","#"+n.slug)}catch{}$("ritual").scrollIntoView({behavior:calm?"auto":"smooth"})}
+}
+let timer;
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("show"),3300)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}}
+
+[...$("strip").children].forEach((b,i)=>b.onclick=()=>show(i,true));
+[...$("list").children].forEach((b,i)=>b.onclick=()=>show(i,true));
+$("prev").onclick=()=>show(current-1,true);$("next").onclick=()=>show(current+1,true);
+$("copy").onclick=async()=>{const n=nights[current];toast(await copy(`${n.month} 2027: ${n.intention}`)?"Intention kopiert":"Kopieren hat nicht geklappt. Du kannst den Text markieren.")};
+$("print").onclick=()=>window.print();
+$("share").onclick=async()=>{const url=location.href.split("#")[0];if(navigator.share){try{await navigator.share({title:document.title,text:"Zwölf kleine Rituale, eine Nacht für jeden Monat 2027.",url});return}catch(e){if(e.name==="AbortError")return}}toast(await copy(url)?"Link kopiert":"Der Link ließ sich nicht kopieren.")};
+// Printing and sharing are blocked when the page is shown inside another site; a file on disk has no link to share
+const framed=window.top!==window;$("print").hidden=framed;$("share").hidden=framed||location.protocol==="file:";
+
+const start=tonight>=0?tonight:before?0:11;
+$("status").textContent=tonight>=0?`Heute ist der ${nights[tonight].day}, die Nacht für ${nights[tonight].month}.`:before?"Die Reise beginnt am 25. Dezember. Du kannst dich schon jetzt umschauen.":"Alle zwölf Nächte sind offen. Komm wieder, wann immer du magst.";
+$("start").textContent=tonight>=0?"Ritual für heute öffnen":before?"Erste Nacht öffnen":"Letzte Nacht öffnen";
+$("start").onclick=e=>{e.preventDefault();show(start,true)};
+addEventListener("hashchange",()=>{const i=fromHash();if(i>=0)show(i,true)});
+const h=fromHash();show(h>=0?h:start,h>=0);
+}
+</script>
+</body>
+</html>
